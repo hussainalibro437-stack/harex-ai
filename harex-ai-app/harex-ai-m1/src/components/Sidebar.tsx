@@ -47,34 +47,31 @@ export default function Sidebar({ email, onSignOut }: SidebarProps) {
       </button>
 
       {mobileOpen && (
-        <div
-          className="sidebar-backdrop"
-          onClick={() => setMobileOpen(false)}
-        />
+        <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />
       )}
 
       <aside
         className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
         style={{
-          background: 'linear-gradient(180deg, #10152b 0%, #111a35 55%, #15132e 100%)',
-          borderRight: '1px solid rgba(130,150,255,0.18)',
+          background: 'linear-gradient(180deg, #171C24 0%, #20252D 55%, #171C24 100%)',
+          borderRight: '1px solid rgba(198,107,69,0.22)',
         }}
       >
         <div
           className="brand"
           style={{
-            padding: '24px 18px',
-            borderBottom: '1px solid rgba(255,255,255,0.09)',
+            padding: '22px 18px',
+            borderBottom: '1px solid rgba(232,226,217,0.10)',
             gap: 12,
           }}
         >
           <div
             className="brand-mark"
             style={{
-              background: 'linear-gradient(135deg, #4778ff, #a34dff)',
-              boxShadow: '0 0 24px rgba(110,90,255,0.45)',
+              background: 'linear-gradient(135deg, #C66B45, #D99470)',
+              boxShadow: '0 0 22px rgba(198,107,69,0.25)',
               borderRadius: 13,
-              color: '#fff',
+              color: '#171C24',
               fontWeight: 900,
             }}
           >
@@ -82,36 +79,35 @@ export default function Sidebar({ email, onSignOut }: SidebarProps) {
           </div>
 
           <div>
-            <strong
-              style={{
-                fontSize: 19,
-                letterSpacing: 1.5,
-                color: '#ffffff',
-              }}
-            >
-              HAREX <span style={{ color: '#9d83ff' }}>AI</span>
+            <strong style={{ fontSize: 19, letterSpacing: 1.5, color: '#E8E2D9' }}>
+              HAREX <span style={{ color: '#D99470' }}>AI</span>
             </strong>
-            <small
-              style={{
-                display: 'block',
-                color: '#9ca9d2',
-                letterSpacing: 1.4,
-                fontSize: 9,
-              }}
-            >
+            <small style={{
+              display: 'block',
+              color: '#9A9A98',
+              letterSpacing: 1.4,
+              fontSize: 9,
+            }}>
               INTELLIGENCE WORKSPACE
+            </small>
+            <small style={{
+              display: 'block',
+              color: '#D99470',
+              fontSize: 10,
+              fontWeight: 800,
+              letterSpacing: 1,
+              marginTop: 5,
+            }}>
+              CREATED BY HASSAN
             </small>
           </div>
         </div>
 
-        <div
-          className="sidebar-label"
-          style={{
-            color: '#8294c7',
-            letterSpacing: 2,
-            paddingTop: 22,
-          }}
-        >
+        <div className="sidebar-label" style={{
+          color: '#D99470',
+          letterSpacing: 2,
+          paddingTop: 22,
+        }}>
           MAIN WORKSPACE
         </div>
 
@@ -127,29 +123,19 @@ export default function Sidebar({ email, onSignOut }: SidebarProps) {
                 style={{
                   marginBottom: 5,
                   borderRadius: 10,
-                  color: active ? '#ffffff' : '#b7c2e2',
+                  color: active ? '#E8E2D9' : '#B8B5B0',
                   background: active
-                    ? 'linear-gradient(100deg, rgba(76,112,255,0.35), rgba(156,83,255,0.22))'
+                    ? 'linear-gradient(100deg, rgba(198,107,69,0.25), rgba(217,148,112,0.10))'
                     : 'transparent',
                   border: active
-                    ? '1px solid rgba(132,143,255,0.35)'
+                    ? '1px solid rgba(198,107,69,0.38)'
                     : '1px solid transparent',
-                  boxShadow: active
-                    ? '0 5px 18px rgba(75,90,220,0.15)'
-                    : 'none',
                 }}
               >
-                <Icon
-                  size={17}
-                  color={active ? '#a99aff' : '#93a4ce'}
-                />
+                <Icon size={17} color={active ? '#D99470' : '#9A9A98'} />
                 <span>{label}</span>
                 {active && (
-                  <ChevronRight
-                    size={15}
-                    style={{ marginLeft: 'auto' }}
-                    color="#b7a4ff"
-                  />
+                  <ChevronRight size={15} style={{ marginLeft: 'auto' }} color="#D99470" />
                 )}
               </button>
             );
@@ -157,74 +143,64 @@ export default function Sidebar({ email, onSignOut }: SidebarProps) {
         </nav>
 
         <div className="sidebar-bottom">
-          <div
-            style={{
-              margin: '12px',
-              padding: 13,
-              borderRadius: 12,
-              background: 'linear-gradient(135deg, rgba(65,105,255,0.19), rgba(159,75,255,0.17))',
-              border: '1px solid rgba(140,135,255,0.22)',
-            }}
-          >
+          <div style={{
+            margin: 12,
+            padding: 13,
+            borderRadius: 12,
+            background: 'linear-gradient(135deg, rgba(198,107,69,0.15), rgba(217,148,112,0.06))',
+            border: '1px solid rgba(198,107,69,0.22)',
+          }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <Sparkles size={16} color="#b49aff" />
-              <strong style={{ color: '#e4e6ff', fontSize: 12 }}>
+              <Sparkles size={16} color="#D99470" />
+              <strong style={{ color: '#E8E2D9', fontSize: 12 }}>
                 HAREX AI WORKSPACE
               </strong>
             </div>
-            <small style={{ color: '#aeb9df', display: 'block', marginTop: 7 }}>
+            <small style={{ color: '#B8B5B0', display: 'block', marginTop: 7 }}>
               Your intelligent business command center.
             </small>
           </div>
 
           <div className="sidebar-user">
-            <div
-              className="user-avatar"
-              style={{
-                background: 'linear-gradient(135deg, #4778ff, #a34dff)',
-                color: '#fff',
-              }}
-            >
+            <div className="user-avatar" style={{
+              background: 'linear-gradient(135deg, #C66B45, #D99470)',
+              color: '#171C24',
+            }}>
               {email.slice(0, 1).toUpperCase()}
             </div>
-
             <div className="user-info">
-              <strong style={{ color: '#ffffff' }}>Owner Workspace</strong>
-              <small style={{ color: '#aab6d9' }}>{email}</small>
+              <strong style={{ color: '#E8E2D9' }}>Owner Workspace</strong>
+              <small style={{ color: '#B8B5B0' }}>{email}</small>
             </div>
           </div>
 
           <button
             className="signout-button"
             onClick={onSignOut}
-            style={{ color: '#ff9baf' }}
+            style={{ color: '#D99470' }}
           >
             <LogOut size={16} /> Sign out
           </button>
 
-          <div
-            style={{
-              textAlign: 'center',
-              padding: '13px 8px 17px',
-              borderTop: '1px solid rgba(255,255,255,0.09)',
-              marginTop: 12,
-            }}
-          >
-            <small style={{ color: '#8290b9', fontSize: 10 }}>
-              CREATED BY
+          <div style={{
+            textAlign: 'center',
+            padding: '13px 8px 17px',
+            borderTop: '1px solid rgba(232,226,217,0.10)',
+            marginTop: 12,
+          }}>
+            <small style={{ color: '#9A9A98', fontSize: 10 }}>
+              CREATED WITH PRIDE BY
             </small>
-            <div
-              style={{
-                color: '#c5b5ff',
-                fontWeight: 800,
-                fontSize: 14,
-                letterSpacing: 1.2,
-                marginTop: 4,
-              }}
-            >
+            <div style={{
+              color: '#D99470',
+              fontWeight: 900,
+              fontSize: 15,
+              letterSpacing: 1.5,
+              marginTop: 4,
+            }}>
               HASSAN
             </div>
-            <small style={{ color: '#7180a9', fontSize: 9 }}>
+            <small style={{ color: '#9A9A98', fontSize: 9 }}>
               HAREX AI © 2026
             </small>
           </div>
