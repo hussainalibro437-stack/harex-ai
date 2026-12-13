@@ -1080,3 +1080,272 @@ tr:hover td {
     padding: 0 11px;
   }
 }
+
+/* =========================================
+   HAREX AI — AURORA COPPER BRAND THEME
+========================================= */
+
+:root {
+  --bg: #11151B;
+  --surface: #1B222B;
+  --surface-2: #222B35;
+  --border: rgba(201, 123, 88, 0.19);
+  --text: #E8E2D9;
+  --muted: #A5A29D;
+  --green: #65B99A;
+  --primary: #C66B45;
+  --accent: #D99470;
+  --radius: 15px;
+  --shadow: 0 16px 45px rgba(0, 0, 0, .25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: rgba(198, 107, 69, .35);
+  color: #fff;
+}
+
+::-webkit-scrollbar-track { background: #11151B; }
+::-webkit-scrollbar-thumb { background: #725044; }
+::-webkit-scrollbar-thumb:hover { background: #C66B45; }
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(198,107,69,.09), transparent 38%),
+    var(--bg);
+}
+
+.sidebar {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(198,107,69,.13), transparent 45%),
+    linear-gradient(180deg, #202831, #151B22 65%, #11151B);
+  border-right-color: rgba(198,107,69,.2);
+}
+
+.brand-mark,
+.mini-mark,
+.user-avatar,
+.top-avatar {
+  background: linear-gradient(135deg, #C66B45, #8F4932);
+  box-shadow: 0 7px 22px rgba(198,107,69,.24);
+}
+
+.brand strong,
+.side-brand strong { color: #F2EDE5; }
+
+.brand small,
+.side-brand small { color: #B5A49B; }
+
+.side-brand strong span,
+.auth-card h1 em,
+.setup-box h1 em { color: #D99470; }
+
+.workspace-chip {
+  background: rgba(198,107,69,.09);
+  border-color: rgba(198,107,69,.24);
+  color: #E2B49E;
+}
+
+.nav-item { color: #B4B9BE; }
+.nav-item svg { color: #B18A78; }
+
+.nav-item:hover {
+  color: #fff;
+  background: rgba(198,107,69,.10);
+  border-color: rgba(198,107,69,.20);
+}
+
+.nav-item.active {
+  color: #FFF8F3;
+  background: linear-gradient(105deg, rgba(198,107,69,.25), rgba(143,73,50,.12));
+  border-color: rgba(198,107,69,.35);
+  box-shadow: inset 3px 0 #C66B45, 0 5px 18px rgba(0,0,0,.13);
+}
+
+.nav-item.active svg { color: #E49A77; }
+
+.sidebar-bottom { border-top-color: var(--border); }
+
+.topbar {
+  background: rgba(17,21,27,.86);
+  border-bottom-color: var(--border);
+}
+
+.breadcrumb { color: #A5A29D; }
+.breadcrumb span { color: #80665A; }
+.breadcrumb strong { color: #F0E9E1; }
+
+.welcome-row h1 { color: #F4EFE8; }
+.welcome-row h1 span { color: #D99470; }
+.welcome-row p { color: #AAA9A5; }
+
+.eyebrow { color: #C49A85; }
+
+.stat-card,
+.panel {
+  background: linear-gradient(145deg, #222B35, #191F27);
+  border-color: rgba(198,107,69,.16);
+}
+
+.stat-card:hover,
+.panel:hover {
+  border-color: rgba(198,107,69,.42);
+  box-shadow: 0 14px 35px rgba(0,0,0,.24);
+}
+
+.stat-top { color: #B9B7B2; }
+.stat-top svg { color: #D99470; }
+.stat-value { color: #F4EFE8; }
+.stat-note { color: #A5A29D; }
+
+.hero-panel {
+  border-color: rgba(198,107,69,.28);
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(198,107,69,.22), transparent 40%),
+    radial-gradient(ellipse at 95% 100%, rgba(217,148,112,.10), transparent 40%),
+    linear-gradient(115deg, #29313A, #171D24 68%, #211D1C);
+}
+
+.hero-panel::after {
+  border-color: rgba(217,148,112,.17);
+  box-shadow:
+    0 0 0 35px rgba(217,148,112,.025),
+    0 0 0 70px rgba(217,148,112,.018);
+}
+
+.hero-copy h2 { color: #F5EFE8; }
+.hero-copy h2 span { color: #D99470; }
+.hero-copy p { color: #C0B9B2; }
+
+.card,
+.agent-card,
+.module-card,
+.task-card,
+.meeting-card,
+.account-card,
+.content-card,
+.settings-card,
+.profile-card,
+.security-card {
+  background: linear-gradient(145deg, #242D37, #1A2129);
+  border-color: rgba(198,107,69,.17);
+}
+
+.agent-card:hover,
+.module-card:hover,
+.task-card:hover,
+.meeting-card:hover,
+.account-card:hover,
+.content-card:hover {
+  border-color: rgba(198,107,69,.42);
+  box-shadow: 0 14px 35px rgba(0,0,0,.22);
+}
+
+.primary-button,
+button.primary,
+.btn-primary,
+.hero-button {
+  border-color: rgba(217,148,112,.35);
+  color: #fff;
+  background: linear-gradient(110deg, #B75C3B, #D17B54);
+  box-shadow: 0 7px 20px rgba(198,107,69,.20);
+}
+
+.primary-button:hover,
+button.primary:hover,
+.btn-primary:hover,
+.hero-button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 10px 25px rgba(198,107,69,.30);
+}
+
+.secondary-button,
+button.secondary,
+.btn-secondary {
+  color: #E4DAD2;
+  background: #29313A;
+  border-color: var(--border);
+}
+
+.secondary-button:hover,
+button.secondary:hover,
+.btn-secondary:hover {
+  background: #343C44;
+  border-color: rgba(198,107,69,.4);
+}
+
+input,
+textarea,
+select {
+  color: #F1EAE2;
+  background: #171D24;
+  border-color: rgba(198,107,69,.22);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #C66B45;
+  box-shadow: 0 0 0 3px rgba(198,107,69,.13);
+}
+
+input[type="checkbox"],
+input[type="radio"] { accent-color: #C66B45; }
+
+label { color: #D2C9C1; }
+
+th {
+  color: #D4A18A;
+  background: #252E38;
+}
+
+td { border-bottom-color: var(--border); }
+tr:hover td { background: rgba(198,107,69,.055); }
+
+.badge,
+.status-badge {
+  color: #E5A487;
+  background: rgba(198,107,69,.11);
+  border-color: rgba(198,107,69,.25);
+}
+
+.auth-shell,
+.setup-screen,
+.loading-screen {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(198,107,69,.17), transparent 42%),
+    radial-gradient(ellipse at 90% 90%, rgba(217,148,112,.08), transparent 35%),
+    #11151B;
+}
+
+.auth-card {
+  border-color: rgba(198,107,69,.28);
+  background: linear-gradient(145deg, rgba(36,45,55,.98), rgba(22,28,35,.99));
+}
+
+.settings-card h2,
+.profile-card h2,
+.security-card h2 { color: #F4EFE8; }
+
+.created-by strong,
+.brand-footer strong,
+.sidebar-footer strong { color: #D99470; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stat-card,
+  .panel,
+  .agent-card,
+  .module-card,
+  .task-card,
+  .meeting-card,
+  .account-card,
+  .content-card,
+  button {
+    transition: background .2s ease, border-color .2s ease,
+      box-shadow .2s ease, transform .2s ease;
+  }
+}
