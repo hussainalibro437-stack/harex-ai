@@ -23,16 +23,8 @@ const initialCounts: DashboardCounts = {
 };
 
 const modulePages = [
-  'tasks',
-  'accounts',
-  'content',
-  'websites',
-  'business',
-  'calendar',
-  'settings',
-  'security',
-  'users',
-  'approvals',
+  'tasks', 'accounts', 'content', 'websites', 'business',
+  'calendar', 'settings', 'security', 'users', 'approvals',
 ];
 
 export default function Dashboard({
@@ -94,18 +86,13 @@ export default function Dashboard({
 
   useEffect(() => {
     const changePage = () => {
-      setCurrentPage(
-        window.location.hash.replace('#', '') || 'overview'
-      );
+      setCurrentPage(window.location.hash.replace('#', '') || 'overview');
     };
 
     window.addEventListener('hashchange', changePage);
-
     void loadDashboard();
 
-    return () => {
-      window.removeEventListener('hashchange', changePage);
-    };
+    return () => window.removeEventListener('hashchange', changePage);
   }, []);
 
   const go = (page: string) => {
@@ -139,15 +126,33 @@ export default function Dashboard({
 
   const pageTitle = pageTitles[currentPage] ?? 'Overview';
 
+  const branding = (
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 5,
+    }}>
+      <span style={{
+        color: '#D99470',
+        fontSize: 10,
+        fontWeight: 900,
+        letterSpacing: 2,
+      }}>
+        CREATED BY HASSAN AMIN
+      </span>
+      <div style={{ color: '#E8E2D9' }}>
+        HAREX AI <span style={{ color: '#C66B45' }}>/</span>{' '}
+        <strong>{pageTitle}</strong>
+      </div>
+    </div>
+  );
+
   if (profile.role !== 'owner') {
     return (
       <div className="app-shell">
-        <Sidebar
-          email={profile.email ?? 'member'}
-          onSignOut={onSignOut}
-        />
-
+        <Sidebar email={profile.email ?? 'member'} onSignOut={onSignOut} />
         <main className="main-area">
+          <header className="topbar">{branding}</header>
           <div className="dashboard-content">
             <h1>Workspace access required</h1>
             <p>Your account does not have Owner privileges.</p>
@@ -159,16 +164,11 @@ export default function Dashboard({
 
   return (
     <div className="app-shell">
-      <Sidebar
-        email={profile.email ?? 'owner'}
-        onSignOut={onSignOut}
-      />
+      <Sidebar email={profile.email ?? 'owner'} onSignOut={onSignOut} />
 
       <main className="main-area">
         <header className="topbar">
-          <div className="breadcrumb">
-            HAREX AI <span>/</span> <strong>{pageTitle}</strong>
-          </div>
+          {branding}
 
           <div className="top-actions">
             <button className="hero-button" onClick={loadDashboard}>
@@ -203,24 +203,15 @@ export default function Dashboard({
                   <span className="live-pulse" />
                   PRIVATE OWNER COMMAND CENTER
                 </div>
-
-                <h1>
-                  Welcome to HAREX AI<span>.</span>
-                </h1>
-
-                <p>
-                  Manage your digital workforce from one place.
-                </p>
+                <h1>Welcome to HAREX AI<span>.</span></h1>
+                <p>Manage your digital workforce from one place.</p>
               </div>
-
               <div className="date-chip">
                 <Clock3 size={15} /> OWNER ACCESS
               </div>
             </section>
 
-            {error && (
-              <div className="notice warning">{error}</div>
-            )}
+            {error && <div className="notice warning">{error}</div>}
 
             <section className="stat-grid">
               {stats.map(({ label, value, icon: Icon, page }) => (
@@ -234,11 +225,9 @@ export default function Dashboard({
                     <span>{label}</span>
                     <Icon size={17} />
                   </div>
-
                   <div className="stat-value">
                     {loading ? '—' : String(value).padStart(2, '0')}
                   </div>
-
                   <div className="stat-note">
                     <span className="tiny-dot" />
                     Live database count
@@ -252,22 +241,16 @@ export default function Dashboard({
                 <div className="hero-tag">
                   <Sparkles size={13} /> HAREX INTELLIGENCE
                 </div>
-
                 <h2>
                   Your digital workforce.
                   <br />
                   <span>One command away.</span>
                 </h2>
-
                 <p>
                   Research, create, build and manage your business
                   with seven AI agents.
                 </p>
-
-                <button
-                  className="hero-button"
-                  onClick={() => go('command')}
-                >
+                <button className="hero-button" onClick={() => go('command')}>
                   Open AI Command <ArrowUpRight size={16} />
                 </button>
               </div>
@@ -276,22 +259,10 @@ export default function Dashboard({
                 <div className="orb-ring ring-one" />
                 <div className="orb-ring ring-two" />
                 <div className="orb-ring ring-three" />
-
-                <div className="orb-core">
-                  <Command size={34} />
-                </div>
-
-                <div className="orbit-label label-a">
-                  <Zap size={13} /> THINK
-                </div>
-
-                <div className="orbit-label label-b">
-                  <Bot size={13} /> BUILD
-                </div>
-
-                <div className="orbit-label label-c">
-                  <CheckCircle2 size={13} /> DELIVER
-                </div>
+                <div className="orb-core"><Command size={34} /></div>
+                <div className="orbit-label label-a"><Zap size={13} /> THINK</div>
+                <div className="orbit-label label-b"><Bot size={13} /> BUILD</div>
+                <div className="orbit-label label-c"><CheckCircle2 size={13} /> DELIVER</div>
               </div>
             </section>
 
@@ -302,35 +273,26 @@ export default function Dashboard({
                     <span className="eyebrow">LIVE FEED</span>
                     <h3>Recent agent activity</h3>
                   </div>
-
                   <span className="subtle-pill">Latest 5</span>
                 </div>
 
                 {activity.length === 0 ? (
                   <div className="empty-state">
-                    <div className="empty-icon">
-                      <Activity size={20} />
-                    </div>
-
+                    <div className="empty-icon"><Activity size={20} /></div>
                     <strong>No agent activity yet</strong>
                     <p>Agent runs will appear here.</p>
                   </div>
-                ) : (
-                  activity.map((item) => (
-                    <div className="step-row" key={item.id}>
-                      <span className="step-number">
-                        <Activity size={15} />
-                      </span>
-
-                      <div>
-                        <strong>{item.objective}</strong>
-                        <small>
-                          {item.status} · {new Date(item.created_at).toLocaleString()}
-                        </small>
-                      </div>
+                ) : activity.map((item) => (
+                  <div className="step-row" key={item.id}>
+                    <span className="step-number"><Activity size={15} /></span>
+                    <div>
+                      <strong>{item.objective}</strong>
+                      <small>
+                        {item.status} · {new Date(item.created_at).toLocaleString()}
+                      </small>
                     </div>
-                  ))
-                )}
+                  </div>
+                ))}
               </article>
 
               <article className="panel quick-panel">
@@ -339,39 +301,25 @@ export default function Dashboard({
                     <span className="eyebrow">OWNER CONTROL</span>
                     <h3>Pending approvals</h3>
                   </div>
-
-                  <span className="subtle-pill">
-                    {pending.length} waiting
-                  </span>
+                  <span className="subtle-pill">{pending.length} waiting</span>
                 </div>
 
                 {pending.length === 0 ? (
                   <div className="empty-state">
-                    <div className="empty-icon">
-                      <ShieldCheck size={20} />
-                    </div>
-
+                    <div className="empty-icon"><ShieldCheck size={20} /></div>
                     <strong>All caught up</strong>
                     <p>No pending approvals found.</p>
                   </div>
-                ) : (
-                  pending.map((item) => (
-                    <div className="step-row" key={item.id}>
-                      <span className="step-number">
-                        <ShieldCheck size={15} />
-                      </span>
-
-                      <div>
-                        <strong>{item.title}</strong>
-                        <small>
-                          {item.description ?? 'Awaiting owner review'}
-                        </small>
-                      </div>
-
-                      <span className="step-soon">PENDING</span>
+                ) : pending.map((item) => (
+                  <div className="step-row" key={item.id}>
+                    <span className="step-number"><ShieldCheck size={15} /></span>
+                    <div>
+                      <strong>{item.title}</strong>
+                      <small>{item.description ?? 'Awaiting owner review'}</small>
                     </div>
-                  ))
-                )}
+                    <span className="step-soon">PENDING</span>
+                  </div>
+                ))}
               </article>
             </section>
 
@@ -383,63 +331,36 @@ export default function Dashboard({
                 </div>
               </div>
 
-              <div
-                className="step-row"
-                onClick={() => go('users')}
-                style={{ cursor: 'pointer' }}
-              >
-                <span className="step-number">
-                  <Users size={16} />
-                </span>
-
+              <div className="step-row" onClick={() => go('users')} style={{ cursor: 'pointer' }}>
+                <span className="step-number"><Users size={16} /></span>
                 <div>
                   <strong>User Management</strong>
                   <small>View workspace member count.</small>
                 </div>
-
                 <ArrowUpRight size={17} />
               </div>
 
-              <div
-                className="step-row"
-                onClick={() => go('agents')}
-                style={{ cursor: 'pointer' }}
-              >
-                <span className="step-number">
-                  <Bot size={16} />
-                </span>
-
+              <div className="step-row" onClick={() => go('agents')} style={{ cursor: 'pointer' }}>
+                <span className="step-number"><Bot size={16} /></span>
                 <div>
                   <strong>Manage AI Agents</strong>
                   <small>Open your seven-agent team.</small>
                 </div>
-
                 <ArrowUpRight size={17} />
               </div>
 
-              <div
-                className="step-row"
-                onClick={() => go('meetings')}
-                style={{ cursor: 'pointer' }}
-              >
-                <span className="step-number">
-                  <Activity size={16} />
-                </span>
-
+              <div className="step-row" onClick={() => go('meetings')} style={{ cursor: 'pointer' }}>
+                <span className="step-number"><Activity size={16} /></span>
                 <div>
                   <strong>Agent Meetings</strong>
                   <small>Open the meeting workspace.</small>
                 </div>
-
                 <ArrowUpRight size={17} />
               </div>
             </section>
 
             <footer className="page-footer">
-              <span>
-                HAREX AI <b>·</b> PRIVATE OWNER WORKSPACE
-              </span>
-
+              <span>HAREX AI <b>·</b> PRIVATE OWNER WORKSPACE</span>
               <span>OWNER BUILD 0.2.0</span>
             </footer>
           </div>
