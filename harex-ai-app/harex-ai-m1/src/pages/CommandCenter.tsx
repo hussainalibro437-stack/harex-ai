@@ -1,6 +1,13 @@
 
 import { useEffect, useState } from 'react';
-import { Bot, CheckCircle2, Clock3, Loader2, Send, Sparkles } from 'lucide-react';
+import {
+  Bot,
+  CheckCircle2,
+  Clock3,
+  Loader2,
+  Send,
+  Sparkles,
+} from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 type Task = {
@@ -52,46 +59,75 @@ export default function CommandCenter() {
     setNotice('');
     setAnswer('');
 
-    const { error: saveError } = await supabase
-      .from('agent_tasks')
-      .insert({ title, status: 'queued' });
+    try {
+      const { error: saveError } = await supabase
+        .from('agent_tasks')
+        .insert({ title, status: 'queued' });
 
-    if (saveError) {
-      setNotice(saveError.message);
-      setSaving(false);
-      return;
-    }
-
-    setCommand('');
-    setNotice('Task saved. HAREX AI is thinking...');
-
-    const { data, error } = await supabase.functions.invoke(
-      'harex-brain',
-      {
-        body: { command: title },
+      if (saveError) {
+        setNotice(saveError.message);
+        return;
       }
-    );
 
-    if (error) {
-      setNotice(`Task saved, but AI response failed: ${error.message}`);
-    } else if (data?.error) {
-      setNotice(`Task saved, but AI response failed: ${data.error}`);
-    } else {
-      setAnswer(data?.answer || 'HAREX AI returned an empty response.');
-      setNotice('HAREX AI has replied successfully.');
+      setCommand('');
+      setNotice('Task saved. HAREX AI is thinking...');
+
+      const { data, error } = await supabase.functions.invoke(
+        'harex-brain',
+        {
+          body: {
+            transcript: title,
+            language: 'auto',
+          },
+        }
+      );
+
+      if (error) {
+        setNotice(`Task saved, but AI response failed: ${error.message}`);
+      } else if (data?.error) {
+        setNotice(`Task saved, but AI response failed: ${data.error}`);
+      } else if (data?.success) {
+        setAnswer(
+          data.answer ||
+          data.turns?.map(
+            (turn: { agent: string; message: string }) =>
+              `${turn.agent}: ${turn.message}`
+          ).join('\n\n') ||
+          'HAREX AI returned an empty response.'
+        );
+
+        setNotice('HAREX AI has replied successfully.');
+      } else {
+        setNotice('Task saved, but HAREX AI returned an unexpected response.');
+      }
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'An unexpected error occurred.'
+      );
+    } finally {
+      await loadTasks();
+      setSaving(false);
     }
-
-    await loadTasks();
-    setSaving(false);
   }
 
   return (
-    <div style={{ maxWidth: 1050, margin: '0 auto', padding: '30px 22px' }}>
-      <div style={{ color: '#999', fontSize: 12, letterSpacing: 2 }}>
+    <div style={{
+      maxWidth: 1050,
+      margin: '0 auto',
+      padding: '30px 22px'
+    }}>
+      <div style={{
+        color: '#999',
+        fontSize: 12,
+        letterSpacing: 2
+      }}>
         HAREX AI / COMMAND CENTER
       </div>
 
       <h1 style={{ fontSize: 30 }}>AI Command Center</h1>
+
       <p style={{ color: '#999' }}>
         Give instructions to your digital workforce.
       </p>
@@ -103,7 +139,11 @@ export default function CommandCenter() {
         borderRadius: 16,
         background: '#111'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10
+        }}>
           <Sparkles size={20} />
           <strong>What should HAREX do?</strong>
         </div>
@@ -149,7 +189,9 @@ export default function CommandCenter() {
         </button>
 
         {notice && (
-          <p style={{ color: '#bbb', fontSize: 13 }}>{notice}</p>
+          <p style={{ color: '#bbb', fontSize: 13 }}>
+            {notice}
+          </p>
         )}
       </section>
 
@@ -208,16 +250,19 @@ export default function CommandCenter() {
       ) : (
         <div style={{ display: 'grid', gap: 12 }}>
           {tasks.map((task) => (
-            <article key={task.id} style={{
-              padding: 18,
-              border: '1px solid #292929',
-              borderRadius: 12,
-              background: '#111',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: 12
-            }}>
+            <article
+              key={task.id}
+              style={{
+                padding: 18,
+                border: '1px solid #292929',
+                borderRadius: 12,
+                background: '#111',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 12
+              }}
+            >
               <div>
                 <strong>{task.title}</strong>
                 <p style={{ color: '#999', fontSize: 12 }}>
@@ -240,7 +285,11 @@ export default function CommandCenter() {
         </div>
       )}
 
-      <p style={{ color: '#777', fontSize: 12, marginTop: 25 }}>
+      <p style={{
+        color: '#777',
+        fontSize: 12,
+        marginTop: 25
+      }}>
         HAREX AI can answer instructions. External actions are not
         automatically performed.
       </p>
